@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+const contact = [['Email', site.email && `mailto:${site.email}`], ['GitHub', site.github], ['LinkedIn', site.linkedin]].filter(([, u]) => u);
+---
+<Base title="About">
+  <h1>About</h1>
+  <!-- TODO (review): extend this bio in your own words. -->
+  <p>I am Ayoub Nasr, a fourth-year undergraduate at the American University of Beirut. I study Computer Science and Engineering with a dual degree in Applied Mathematics and a minor in physics, and I graduate in summer 2028.</p>
+  <h2>CV</h2>
+  <p><a href={site.cv}>Download my CV (PDF)</a></p>
+  {contact.length > 0 && (<>
+    <h2>Contact</h2>
+    <ul class="plain">{contact.map(([t, u]) => <li><a href={u}>{t}</a></li>)}</ul>
+  </>)}
+</Base>

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects } from '../data/site';
+---
+<Base title="Projects">
+  <h1>Projects</h1>
+  <ul class="plain">
+    {projects.map(p => (
+      <li><strong>{p.url ? <a href={p.url}>{p.title}</a> : p.title}</strong><br>{p.blurb}</li>
+    ))}
+  </ul>
+</Base>

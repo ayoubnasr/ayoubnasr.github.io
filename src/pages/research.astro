@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { research } from '../data/site';
+---
+<Base title="Research">
+  <h1>Research</h1>
+  <!-- TODO (author): summaries live in src/data/site.ts; empty ones are hidden. -->
+  {research.map(r => (
+    <section>
+      <h2>{r.url ? <a href={r.url}>{r.title}</a> : r.title}</h2>
+      {r.meta && <p class="meta">{r.meta}</p>}
+      {r.summary && <p>{r.summary}</p>}
+    </section>
+  ))}
+</Base>

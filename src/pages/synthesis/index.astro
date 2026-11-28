@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { outline } from '../../data/site';
+const posts = new Map((await getCollection('synthesis', p => !p.data.draft)).map(p => [p.slug, p]));
+---
+<Base title="Synthesis">
+  <h1>Synthesis</h1>
+  <p>A chronological account of neural networks for PDEs, organized by failure mode, analysis lens and learning paradigm. Entries are published as they are written.</p>
+  {outline.map(g => (
+    <section>
+      <h2>{g.group}</h2>
+      <ul class="plain">
+        {g.items.map(i => {
+          const post = i.slug ? posts.get(i.slug) : undefined;
+          return (
+            <li class="row">
+              <span>{post ? <a href={`/synthesis/${post.slug}`}>{i.title}</a> : i.title}
+                {post && <><br /><span class="meta">{post.data.summary}</span></>}</span>
+              <span class="status">{post ? post.data.status : i.status}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+</Base>

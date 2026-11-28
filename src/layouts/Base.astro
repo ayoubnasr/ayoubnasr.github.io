@@ -1,0 +1,27 @@
+---
+import '../styles/global.css';
+import 'katex/dist/katex.min.css';
+import { site } from '../data/site';
+const { title, description = `${site.name}: ${site.tagline}` } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '');
+const links = [['Home','/'],['Research','/research'],['Synthesis','/synthesis'],['Projects','/projects'],['About','/about']];
+const current = (h) => (h === '/' ? path === '' : path === h || path.startsWith(h + '/'));
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <meta name="color-scheme" content="light dark" />
+  <title>{title === site.name ? title : `${title} | ${site.name}`}</title>
+</head>
+<body>
+  <header><div class="wrap">
+    <a class="brand" href="/">{site.name}</a>
+    <nav aria-label="Main">{links.map(([t,h]) => <a href={h} aria-current={current(h) ? 'page' : undefined}>{t}</a>)}</nav>
+  </div></header>
+  <main><div class="wrap"><slot /></div></main>
+  <footer><div class="wrap">© {new Date().getFullYear()} {site.name}</div></footer>
+</body>
+</html>

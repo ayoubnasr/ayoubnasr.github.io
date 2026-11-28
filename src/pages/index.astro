@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title={site.name}>
+  <h1>{site.name}</h1>
+  <!-- TODO (review): intro paragraph. Add your own sentence on what you work on. -->
+  <p>I am an undergraduate at the American University of Beirut, studying Computer Science and Engineering with a dual degree in Applied Mathematics and a minor in physics.</p>
+  <h2>Sections</h2>
+  <ul class="plain">
+    <li><a href="/research">Research</a><br><span class="meta">What I have worked on so far.</span></li>
+    <li><a href="/synthesis">Synthesis</a><br><span class="meta">A long-form, chronological account of the field, still being written.</span></li>
+    <li><a href="/projects">Projects</a><br><span class="meta">Other things I have built.</span></li>
+    <li><a href="/about">About and CV</a><br><span class="meta">Background and contact.</span></li>
+  </ul>
+</Base>
