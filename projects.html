@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="background:#04050a">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects — Ayoub Nasr</title>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314151a'/><text x='16' y='21' font-family='monospace' font-size='13' fill='%23f4f2ec' text-anchor='middle'>∂u</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2304050a'/><circle cx='9' cy='9' r='4' fill='%235ef0ff'/><circle cx='23' cy='9' r='2' fill='%23242a3d'/><circle cx='9' cy='23' r='2' fill='%23242a3d'/><circle cx='23' cy='23' r='4' fill='%23a78bfa'/></svg>">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/site.js" defer></script>
 </head>
@@ -26,6 +25,34 @@
     <div class="wrap">
       <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
       <div class="grid g2" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="play">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><div class="eyebrow">Interactive · Battleship AI</div><h2>Play against the probability grid</h2></div>
+        <p>The heatmap is the bot’s belief: for every cell, how many ways the remaining ships could still cover it, given every hit and miss so far. Fire yourself, or let the bot take the brightest cell.</p>
+      </div>
+      <div class="bs reveal">
+        <div class="board" id="board" role="grid" aria-label="Battleship board"></div>
+        <div class="bs-side">
+          <div class="btn-row" style="margin-bottom:22px">
+            <button class="tool" id="bot">◎ bot fires</button>
+            <button class="tool" id="auto">▶ auto-play</button>
+            <button class="tool" id="heat">heatmap: on</button>
+            <button class="tool" id="new">↻ new game</button>
+          </div>
+          <div class="row"><span>SHOTS</span><b id="b-shots">0</b></div>
+          <div class="row"><span>HITS</span><b id="b-hits">0 / 17</b></div>
+          <div class="row"><span>MODE</span><b id="b-mode">hunt</b></div>
+          <div class="fleet" id="fleet"></div>
+          <div class="mono muted" style="font-size:11px">P(ship) · low → high</div>
+          <div class="legend-bar"></div>
+          <p class="mono" id="b-msg" style="font-size:12px;color:var(--accent);min-height:1.6em;margin-top:14px"></p>
+          <p class="muted" style="font-size:13px">A simplified browser version of the targeting idea from my C project. The original keeps grid regions in binomial heaps, indexed by a hash table and bucketed by probability, so it finds the best target in O(1). <a href="https://github.com/ayoubnasr/BattleShip" target="_blank" rel="noopener">Source ↗</a></p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -165,6 +192,90 @@ grid.addEventListener("keydown", e => { const c = e.target.closest(".project"); 
 modal.addEventListener("click", e => e.target.closest("[data-close]") && close());
 document.addEventListener("keydown", e => e.key === "Escape" && modal.classList.contains("open") && close());
 if (location.hash && projects.some(p => p.id === location.hash.slice(1) && !p.link)) open(location.hash.slice(1));
+</script>
+<script>
+(function () {
+  const N = 10, FLEET = [5, 4, 3, 3, 2], names = { 5: "carrier", 4: "battleship", 3: "cruiser", 2: "destroyer" };
+  const board = document.getElementById("board"), $ = (id) => document.getElementById(id);
+  let st, ships, shots, showHeat = true, timer = null;
+  board.innerHTML = Array.from({ length: N * N }, (_, i) => `<button class="cell" data-i="${i}" aria-label="${"ABCDEFGHIJ"[i % N]}${Math.floor(i / N) + 1}"><span class="heat"></span></button>`).join("");
+  const cells = [...board.children];
+
+  function place() {
+    const occ = new Array(N * N).fill(-1); ships = [];
+    FLEET.forEach((L, id) => {
+      for (;;) {
+        const h = Math.random() < 0.5, r = Math.floor(Math.random() * (h ? N : N - L + 1)), c = Math.floor(Math.random() * (h ? N - L + 1 : N));
+        const idx = Array.from({ length: L }, (_, k) => (r + (h ? 0 : k)) * N + c + (h ? k : 0));
+        if (idx.some((i) => occ[i] >= 0)) continue;
+        idx.forEach((i) => (occ[i] = id)); ships.push({ L, idx, sunk: false }); break;
+      }
+    });
+    return occ;
+  }
+  let occ;
+  function reset() {
+    clearInterval(timer); timer = null; $("auto").textContent = "▶ auto-play";
+    occ = place(); st = new Array(N * N).fill(0); shots = 0; msg("");
+    cells.forEach((c) => (c.className = "cell")); update();
+  }
+  function msg(m) { $("b-msg").textContent = m; }
+
+  function heat() {
+    const P = new Float64Array(N * N);
+    const openHits = st.map((v, i) => (v === 2 ? i : -1)).filter((i) => i >= 0);
+    ships.filter((s) => !s.sunk).forEach(({ L }) => {
+      for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) for (const h of [true, false]) {
+        if (h ? c + L > N : r + L > N) continue;
+        let ok = true, cover = 0; const idx = [];
+        for (let k = 0; k < L; k++) { const i = (r + (h ? 0 : k)) * N + c + (h ? k : 0); if (st[i] === 1 || st[i] === 3) { ok = false; break; } if (st[i] === 2) cover++; idx.push(i); }
+        if (!ok) continue;
+        const w = openHits.length ? (cover ? Math.pow(8, cover) : 0.05) : 1;
+        idx.forEach((i) => { if (!st[i]) P[i] += w; });
+      }
+    });
+    return P;
+  }
+
+  function update() {
+    const P = heat(); let mx = 0, best = -1;
+    P.forEach((v, i) => { if (v > mx) { mx = v; best = i; } });
+    cells.forEach((c, i) => {
+      c.querySelector(".heat").style.opacity = showHeat && !st[i] && mx ? (0.04 + 0.8 * Math.pow(P[i] / mx, 1.4)).toFixed(3) : 0;
+      c.classList.toggle("best", showHeat && i === best && !done());
+    });
+    const hits = st.filter((v) => v >= 2).length;
+    $("b-shots").textContent = shots; $("b-hits").textContent = `${hits} / 17`;
+    $("b-mode").textContent = st.some((v) => v === 2) ? "target · hits narrow the search" : "hunt · searching";
+    $("fleet").innerHTML = ships.slice().sort((a, b) => b.L - a.L).map((s) => `<div class="ship ${s.sunk ? "dead" : ""}"><i>${"<span></span>".repeat(s.L)}</i>${names[s.L]} (${s.L})</div>`).join("");
+    return best;
+  }
+  const done = () => ships.every((s) => s.sunk);
+
+  function fire(i) {
+    if (st[i] || done()) return;
+    shots++;
+    if (occ[i] < 0) { st[i] = 1; cells[i].classList.add("miss"); msg(`${"ABCDEFGHIJ"[i % N]}${Math.floor(i / N) + 1} · miss`); }
+    else {
+      st[i] = 2; cells[i].classList.add("hit");
+      const s = ships[occ[i]];
+      if (s.idx.every((j) => st[j] >= 2)) { s.sunk = true; s.idx.forEach((j) => { st[j] = 3; cells[j].classList.add("sunk"); }); msg(`sunk the ${names[s.L]}`); }
+      else msg(`${"ABCDEFGHIJ"[i % N]}${Math.floor(i / N) + 1} · hit`);
+    }
+    update();
+    if (done()) { clearInterval(timer); timer = null; $("auto").textContent = "▶ auto-play"; msg(`fleet destroyed in ${shots} shots (the minimum possible is 17)`); }
+  }
+  board.addEventListener("click", (e) => { const c = e.target.closest(".cell"); c && fire(+c.dataset.i); });
+  $("bot").onclick = () => fire(update());
+  $("auto").onclick = () => {
+    if (timer) { clearInterval(timer); timer = null; $("auto").textContent = "▶ auto-play"; return; }
+    if (done()) reset();
+    $("auto").textContent = "❚❚ pause"; timer = setInterval(() => fire(update()), 180);
+  };
+  $("heat").onclick = () => { showHeat = !showHeat; $("heat").textContent = "heatmap: " + (showHeat ? "on" : "off"); update(); };
+  $("new").onclick = reset;
+  reset();
+})();
 </script>
 </body>
 </html>

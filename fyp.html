@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="background:#04050a">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Final Year Project — Ayoub Nasr</title>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314151a'/><text x='16' y='21' font-family='monospace' font-size='13' fill='%23f4f2ec' text-anchor='middle'>∂u</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2304050a'/><circle cx='9' cy='9' r='4' fill='%235ef0ff'/><circle cx='23' cy='9' r='2' fill='%23242a3d'/><circle cx='9' cy='23' r='2' fill='%23242a3d'/><circle cx='23' cy='23' r='4' fill='%23a78bfa'/></svg>">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/site.js" defer></script>
 </head>
@@ -29,20 +28,24 @@
 
   <section style="padding-top:0;border-top:0">
     <div class="wrap">
-      <div class="card qpu reveal" style="padding:0">
+      <div class="atoms-panel reveal">
         <div class="side">
           <div class="eyebrow">The central question</div>
           <h3>Scale out, or scale up?</h3>
-          <p class="muted" style="font-size:15.5px">With the same total number of qubits, is it more efficient to network <em>many small</em> QPU nodes or <em>a few large</em> ones? More nodes mean more entanglement links between them. Larger nodes are harder to build and to emulate.</p>
-          <div class="seg" id="seg" role="group" aria-label="Topology">
-            <button data-n="8" class="on">8 × 4 qubits</button>
-            <button data-n="4">4 × 8</button>
-            <button data-n="2">2 × 16</button>
+          <p class="muted" style="font-size:15px">Take the same 64 neutral-atom qubits and split them across 1, 2, 4 or 8 QPU nodes. Gates inside a node are fast and local. Gates <em>between</em> nodes need a photonic entanglement link, which is slow and noisy. Our testbed measures where the balance lies.</p>
+          <div class="seg" id="seg" role="group" aria-label="Number of QPU nodes">
+            <button data-n="1" class="on">1 × 64</button><button data-n="2">2 × 32</button><button data-n="4">4 × 16</button><button data-n="8">8 × 8</button>
           </div>
-          <p class="mono muted" style="font-size:12.5px;margin-top:14px" id="qinfo"></p>
-          <p class="muted" style="font-size:13px;margin:0">Conceptual illustration. Results will be added as the testbed runs.</p>
+          <div style="margin:18px 0 10px"><button class="tool" id="run">▶ run 60 random two-qubit gates</button></div>
+          <div class="mono" style="font-size:12px;line-height:2;color:var(--muted)">
+            LOCAL GATES&nbsp; <span id="sl" style="color:var(--cool)">0</span><br>
+            REMOTE GATES <span id="sr" style="color:var(--hot)">0</span><br>
+            REMOTE SHARE <span id="sp" style="color:var(--ink)">–</span> · expected <span id="se" style="color:var(--ink)">0%</span>
+          </div>
+          <p class="mono" id="fmsg" style="font-size:11.5px;color:var(--accent);min-height:3em;margin:12px 0 0"></p>
+          <p class="muted" style="font-size:12.5px;margin:0">Conceptual illustration with random gate pairs, not project results. You can also click two qubits to apply a gate yourself.</p>
         </div>
-        <svg id="qsvg" viewBox="0 0 520 300" role="img" aria-label="Diagram of QPU nodes linked by entanglement channels"></svg>
+        <canvas id="qpu" aria-label="64 atom qubits partitioned into QPU nodes"></canvas>
       </div>
     </div>
   </section>
@@ -86,27 +89,16 @@
   </section>
 
 </main>
+<script src="assets/atoms.js"></script>
 <script>
 (function(){
-  const svg=document.getElementById("qsvg"), info=document.getElementById("qinfo");
-  function draw(n){
-    const q=32/n, cx=260, cy=150, R=n===2?120:n===4?110:115, ns="http://www.w3.org/2000/svg";
-    const pts=[...Array(n)].map((_,i)=>{const a=-Math.PI/2+2*Math.PI*i/n;return [cx+R*Math.cos(a),cy+R*Math.sin(a)]});
-    let h="";
-    let links=0;
-    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){links++;h+=`<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[j][0]}" y2="${pts[j][1]}" stroke="var(--accent)" stroke-opacity=".45" stroke-dasharray="4 4"><animate attributeName="stroke-dashoffset" from="16" to="0" dur="1s" repeatCount="indefinite"/></line>`}
-    const size=n===2?92:n===4?66:44;
-    pts.forEach(([x,y],k)=>{
-      h+=`<rect x="${x-size/2}" y="${y-size/2}" width="${size}" height="${size}" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>`;
-      const g=Math.ceil(Math.sqrt(q)), s=size/(g+1);
-      for(let i=0;i<q;i++){const r=Math.floor(i/g),c=i%g;h+=`<circle cx="${x-size/2+s*(c+1)}" cy="${y-size/2+s*(r+1)}" r="${Math.max(2.2,s*.18)}" fill="var(--cool)"/>`}
-      h+=`<text x="${x}" y="${y+size/2+15}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--muted)">QPU ${k+1}</text>`;
-    });
-    svg.innerHTML=h;
-    info.textContent=`${n} nodes · ${q} qubits each · ${links} inter-node link${links>1?"s":""} (fully connected)`;
-  }
-  document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#seg button").forEach(x=>x.classList.toggle("on",x===b));draw(+b.dataset.n)});
-  draw(8);
+  const N=64, exp=(k)=>k===1?0:1-(N/k-1)/(N-1);
+  const $=(id)=>document.getElementById(id);
+  const arr=AtomArray($("qpu"),{mode:"fyp",load:0.6,
+    onStats:(st,k)=>{$("sl").textContent=st.local;$("sr").textContent=st.remote;const t=st.local+st.remote;$("sp").textContent=t?Math.round(100*st.remote/t)+"%":"–";$("se").textContent=Math.round(100*exp(k))+"%";},
+    onMsg:(m)=>{$("fmsg").textContent=m;}});
+  document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#seg button").forEach(x=>x.classList.toggle("on",x===b));arr.partition(+b.dataset.n);});
+  $("run").onclick=()=>arr.circuit(60);
 })();
 </script>
 </body>
