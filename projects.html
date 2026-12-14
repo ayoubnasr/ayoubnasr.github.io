@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects — Ayoub Nasr</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314151a'/><text x='16' y='21' font-family='monospace' font-size='13' fill='%23f4f2ec' text-anchor='middle'>∂u</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body data-section="projects.html">
+<main id="main">
+
+  <header class="page-hero">
+    <div class="wrap">
+      <div class="eyebrow">Projects</div>
+      <h1>Things I’ve built, and what they taught me</h1>
+      <p class="lede">From numerical PDE schemes to neural networks to data structures. Open any project for the problem, what I built, the evidence and what I learned.</p>
+    </div>
+  </header>
+
+  <section style="padding-top:0;border-top:0">
+    <div class="wrap">
+      <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+      <div class="grid g2" id="grid"></div>
+    </div>
+  </section>
+
+</main>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="scrim" data-close></div>
+  <article class="panel" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <button class="icon-btn close" data-close aria-label="Close">✕</button>
+    <div id="m-body"></div>
+  </article>
+</div>
+
+<script>
+const viz = {
+  shock: `<svg viewBox="0 0 300 64" class="viz" preserveAspectRatio="none"><path d="M0 50 C60 50 90 14 140 12 L150 12 L156 52 C200 52 250 46 300 40" fill="none" stroke="var(--accent)" stroke-width="2"/><path d="M0 46 C70 44 100 22 150 30 C200 38 250 44 300 42" fill="none" stroke="var(--line-2)" stroke-width="1.5" stroke-dasharray="3 4"/></svg>`,
+  noise: `<svg viewBox="0 0 300 64" class="viz" preserveAspectRatio="none"><path d="${Array.from({length:120},(_,i)=>`${i?'L':'M'}${i*2.5} ${32+14*Math.sin(i/9)+((i*7919)%13-6)*1.6}`).join(' ')}" fill="none" stroke="var(--line-2)" stroke-width="1.2"/><path d="${Array.from({length:120},(_,i)=>`${i?'L':'M'}${i*2.5} ${32+14*Math.sin(i/9)}`).join(' ')}" fill="none" stroke="var(--cool)" stroke-width="2"/></svg>`,
+  router: `<svg viewBox="0 0 300 64" class="viz" preserveAspectRatio="none"><circle cx="30" cy="32" r="8" fill="var(--ink)"/><path d="M38 32 C90 32 100 10 150 10 M38 32 L150 32 M38 32 C90 32 100 54 150 54" fill="none" stroke="var(--line-2)" stroke-width="1.5"/><path d="M38 32 L150 32" stroke="var(--accent)" stroke-width="2.2"/><rect x="150" y="3" width="60" height="14" rx="4" fill="none" stroke="var(--line-2)"/><rect x="150" y="25" width="60" height="14" rx="4" fill="var(--accent-soft)" stroke="var(--accent)"/><rect x="150" y="47" width="60" height="14" rx="4" fill="none" stroke="var(--line-2)"/><path d="M210 32 L280 32" stroke="var(--accent)" stroke-width="2.2"/><circle cx="286" cy="32" r="6" fill="none" stroke="var(--accent)" stroke-width="2"/></svg>`,
+  grid: `<svg viewBox="0 0 300 64" class="viz" preserveAspectRatio="xMinYMid meet">${Array.from({length:40},(_,k)=>{const r=Math.floor(k/10),c=k%10,p=Math.exp(-((c-6)**2+(r-1.5)**2)/5);return `<rect x="${c*15}" y="${r*15+2}" width="13" height="13" rx="2" fill="var(--accent)" fill-opacity="${(0.08+0.85*p).toFixed(2)}"/>`}).join('')}</svg>`,
+  qpu: `<svg viewBox="0 0 300 64" class="viz" preserveAspectRatio="xMinYMid meet">${[0,1,2,3].map(i=>`<rect x="${i*62}" y="14" width="36" height="36" rx="7" fill="none" stroke="var(--ink)"/>`).join('')}${[0,1,2].map(i=>`<line x1="${i*62+36}" y1="32" x2="${i*62+62}" y2="32" stroke="var(--accent)" stroke-dasharray="3 3"/>`).join('')}</svg>`
+};
+
+const projects = [
+  {
+    id: "burgers", title: "Burgers Structure Study: how a shock shapes a learning method",
+    tags: ["SciML", "Research"], stack: ["Python", "PyTorch"], status: "Research",
+    viz: "shock", repo: "https://github.com/ayoubnasr/pinns-burgers-structure-study",
+    summary: "Testing whether the structure of a PDE’s solution should dictate a physics-informed network’s architecture, using controlled one-change-at-a-time experiments.",
+    problem: "PINNs often struggle on the viscous Burgers equation as viscosity drops and a steep shock forms. Architecture choices are usually made by trial and error. I wanted to know whether the PDE itself can justify them.",
+    built: [
+      "Pre-registered predictions on how viscosity affects how representable Burgers’ solutions are, then tested them on the exact Hopf–Cole solution at three viscosities using Fourier spectra and POD, and reported where the predictions failed.",
+      "A controlled PINN pipeline testing PDE-derived choices one at a time against a baseline, each over five seeds: spectrum-sized input encoding, hard symmetry and boundary constraints, a tanh front, a stretched coordinate and viscosity continuation."
+    ],
+    learned: "Writing predictions down before running anything changed how I read results. When a prediction failed, it told me something specific about the solution’s structure instead of just being noise to tune away. Varying one factor at a time across seeds is slower, but it is the only way I could attribute an improvement to a cause.",
+    courses: ["Numerical Computing", "Machine Learning & Data Science", "Linear Algebra"],
+    perspective: "Discussing these results with my research advisors pushed me to separate failures of representation from failures of optimization. That distinction is now the core of the framework on the Research page."
+  },
+  {
+    id: "denoise", title: "Image Denoising Benchmark: PDE, variational and learned methods",
+    tags: ["SciML", "Numerical"], stack: ["Python", "NumPy", "SciPy", "PyTorch"], status: "Complete",
+    viz: "noise", repo: "https://github.com/ayoubnasr/pde-vs-learned-denoising",
+    summary: "Classical PDE and variational denoisers and a deep CNN on one unit-tested pipeline, benchmarked against BM3D.",
+    problem: "Learned denoisers top the benchmarks, but how do they compare with methods built on explicit mathematical priors, especially when test noise differs from training noise?",
+    built: [
+      "Perona–Malik anisotropic diffusion as a finite-difference PDE scheme, with both classical and learned conductance functions.",
+      "TV/ROF denoising solved with the Chambolle–Pock primal–dual algorithm.",
+      "A PyTorch DnCNN, all on one unit-tested pipeline, benchmarked against BM3D on BSD68 and Set12 using PSNR, SSIM and CPU runtime across noise levels, including noise-level mismatch for the learned model."
+    ],
+    learned: "This is where my PDE coursework transferred to a new domain. Perona–Malik is a nonlinear diffusion equation, so stability limits on the time step and the role of the conductance function carried over directly. The mismatch experiments showed me the trade-off at the heart of SciML: data-driven models are strong in distribution, while explicit priors degrade more gracefully outside it.",
+    courses: ["Numerical Computing", "Numerical Linear Algebra", "Machine Learning & Data Science"],
+    perspective: "Thinking about who would actually use a denoiser (someone who doesn’t know their noise level) is what led directly to the solver-router service below."
+  },
+  {
+    id: "router", title: "Denoising Service: a benchmark-driven solver router",
+    tags: ["Systems"], stack: ["Python", "FastAPI", "SQLite", "JavaScript"], status: "In progress",
+    viz: "router", repo: "https://github.com/ayoubnasr/denoise-router",
+    summary: "Turning a research benchmark into a product: an API that denoises images and automatically picks the best method for the estimated noise level.",
+    problem: "A benchmark table is useless to a user who just has a noisy image. The benchmark should make the decision for them.",
+    built: [
+      "A FastAPI back end that denoises an uploaded image with any method from the benchmark and returns the result with PSNR, SSIM and runtime, logging every run to SQLite.",
+      "An automatic mode in which a rule-based router picks the best-performing method for the estimated noise level, plus a web front end."
+    ],
+    learned: "Research code answers “which method is best?” Production code must answer “best for this input, right now, within this time budget?” Building the service taught me to treat reproducibility (logging every run) and interfaces as first-class engineering decisions.",
+    courses: ["Machine Learning & Data Science", "Probability & Statistics"],
+    perspective: "Designed from the user’s point of view: someone who wants a clean image and an honest quality estimate, not a choice of algorithm."
+  },
+  {
+    id: "battleship", title: "Battleship AI opponent",
+    tags: ["Algorithms"], stack: ["C"], status: "Course project",
+    viz: "grid", repo: "https://github.com/ayoubnasr/BattleShip",
+    summary: "A probabilistic bot with O(1) best-target retrieval, built from binomial heaps, a hash table and probability buckets.",
+    problem: "A strong Battleship bot must reason about where ships can still be and update that belief after every shot, fast enough to feel instant.",
+    built: [
+      "A ship-placement probability grid updated on every hit, miss and sinking.",
+      "O(1) best-target retrieval: grid regions stored as binomial heaps, indexed by a hash table and bucketed by probability.",
+      "Adjustable difficulty through region size and a risk model based on the opponent’s accuracy."
+    ],
+    learned: "My first experience of choosing data structures for the operations a problem actually needs rather than the ones I already knew. It was also an early lesson in modelling uncertainty explicitly, which I now use all the time in probabilistic and statistical thinking about experiments.",
+    courses: ["Algorithms & Data Structures", "Probability & Statistics"],
+    perspective: "Tuning difficulty meant thinking about the human player’s experience. An optimal bot is not always the most enjoyable opponent."
+  },
+  {
+    id: "fyp", title: "Final Year Project: distributed quantum computing on neutral atoms",
+    tags: ["Systems", "Research"], stack: ["Quantum computing", "FPGA", "GPU"], status: "In progress",
+    viz: "qpu", link: "fyp.html",
+    summary: "A testbed of virtual neutral-atom QPU nodes emulated on CPUs, GPUs and FPGAs, to study how distributed quantum computers should scale.",
+  }
+];
+
+const allTags = ["All", ...new Set(projects.flatMap(p => p.tags))];
+const grid = document.getElementById("grid"), filters = document.getElementById("filters");
+filters.innerHTML = allTags.map((t, i) => `<button class="${i ? "" : "on"}" data-t="${t}">${t}</button>`).join("");
+grid.innerHTML = projects.map(p => `
+  <article class="card hoverable project reveal" data-id="${p.id}" data-tags="${p.tags.join(",")}" tabindex="0" role="button" aria-label="Open ${p.title}">
+    <div class="top"><span class="k">${p.tags.join(" · ")}</span><span class="badge ${p.status === "Complete" ? "ok" : p.status === "In progress" ? "" : "cool"}">${p.status}</span></div>
+    ${viz[p.viz]}
+    <h3 style="margin-top:0">${p.title}</h3>
+    <p>${p.summary}</p>
+    <div class="chips">${p.stack.map(s => `<span class="chip">${s}</span>`).join("")}</div>
+  </article>`).join("");
+
+filters.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  filters.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  grid.querySelectorAll(".project").forEach(c => c.classList.toggle("hide", b.dataset.t !== "All" && !c.dataset.tags.split(",").includes(b.dataset.t)));
+});
+
+const modal = document.getElementById("modal"), body = document.getElementById("m-body");
+let lastFocus = null;
+function open(id) {
+  const p = projects.find(x => x.id === id);
+  if (p.link) { location.href = p.link; return; }
+  lastFocus = document.activeElement;
+  body.innerHTML = `
+    <div class="eyebrow">${p.tags.join(" · ")} · ${p.status}</div>
+    <h2 id="m-title">${p.title}</h2>
+    <div class="chips" style="margin:14px 0 6px">${p.stack.map(s => `<span class="chip">${s}</span>`).join("")}</div>
+    <h4>The problem</h4><p>${p.problem}</p>
+    <h4>What I built</h4><ul class="prose">${p.built.map(b => `<li>${b}</li>`).join("")}</ul>
+    <h4>What I learned</h4><blockquote style="margin-top:6px">${p.learned}</blockquote>
+    <h4>Other perspectives</h4><p>${p.perspective}</p>
+    <h4>Connects to coursework</h4><div class="chips">${p.courses.map(c => `<span class="chip">${c}</span>`).join("")}</div>
+    <h4>Evidence</h4>
+    <div class="btn-row"><a class="btn" href="${p.repo}" target="_blank" rel="noopener">View code on GitHub ↗</a></div>`;
+  modal.classList.add("open"); modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  modal.querySelector(".close").focus();
+  history.replaceState(null, "", "#" + id);
+}
+function close() {
+  modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = ""; history.replaceState(null, "", location.pathname);
+  lastFocus && lastFocus.focus();
+}
+grid.addEventListener("click", e => { const c = e.target.closest(".project"); c && open(c.dataset.id); });
+grid.addEventListener("keydown", e => { const c = e.target.closest(".project"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(c.dataset.id); } });
+modal.addEventListener("click", e => e.target.closest("[data-close]") && close());
+document.addEventListener("keydown", e => e.key === "Escape" && modal.classList.contains("open") && close());
+if (location.hash && projects.some(p => p.id === location.hash.slice(1) && !p.link)) open(location.hash.slice(1));
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internship &amp; Experience — Ayoub Nasr</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314151a'/><text x='16' y='21' font-family='monospace' font-size='13' fill='%23f4f2ec' text-anchor='middle'>∂u</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body data-section="experience.html">
+<main id="main">
+
+  <header class="page-hero">
+    <div class="wrap">
+      <div class="eyebrow">Internship &amp; professional experience</div>
+      <h1>Research experience, and the internship ahead</h1>
+      <p class="lede">I haven’t completed an industry internship yet. My professional experience so far is a research position in AUB’s Department of Mathematics, which I document below like an internship: the role, the work, the evidence and what I learned.</p>
+    </div>
+  </header>
+
+  <section style="padding-top:0;border-top:0">
+    <div class="wrap">
+      <article class="card reveal" style="padding:36px">
+        <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline">
+          <div>
+            <div class="k">Undergraduate Research Volunteer Program (URVP)</div>
+            <h2 style="margin:10px 0 4px">Undergraduate Researcher</h2>
+            <p class="muted" style="margin:0">Department of Mathematics, American University of Beirut</p>
+          </div>
+          <span class="badge">2025 – present</span>
+        </div>
+        <div class="meta-row mono muted" style="display:flex;gap:10px 26px;flex-wrap:wrap;margin-top:18px;font-size:13px">
+          <span>Advisors&nbsp; <b style="color:var(--ink);font-weight:500">Prof. Sophie Moufawad · Prof. Nabil Nassif</b></span>
+          <span>Area&nbsp; <b style="color:var(--ink);font-weight:500">Scientific ML · neural PDE solvers</b></span>
+        </div>
+
+        <div class="grid g2" style="margin-top:32px;gap:40px">
+          <div class="prose">
+            <h3 style="margin-top:0">What I did</h3>
+            <ul>
+              <li>Investigated how a governing PDE’s properties can justify neural-network architecture choices.</li>
+              <li>Studied neural operator architectures (DeepONet, Fourier Neural Operator, SepONet) and discussed the literature in regular meetings with my advisors.</li>
+              <li>Implemented physics-informed neural networks (PINNs) for the 1D viscous Burgers equation.</li>
+              <li>Now writing a report toward a diagnostic framework for neural PDE solvers that separates representation, optimization and solution-selection failures.</li>
+            </ul>
+          </div>
+          <div class="prose">
+            <h3 style="margin-top:0">What I learned</h3>
+            <p>Research is mostly about asking a question narrow enough to answer. I started with “how do I make PINNs work better?” and, through the literature meetings, narrowed it to “which property of this PDE justifies which design choice, and how would I know if I were wrong?”</p>
+            <p>The work drew directly on Numerical Computing (stability, discretisation error), Linear Algebra (POD and spectral decompositions) and Machine Learning (optimization and generalisation). It was the first time all three met in one problem.</p>
+          </div>
+        </div>
+
+        <div class="callout cool" style="margin-top:28px">
+          <span class="k">Evidence</span>
+          <p>Code from this work: <a href="https://github.com/ayoubnasr/pinns-burgers-structure-study" target="_blank" rel="noopener">pinns-burgers-structure-study ↗</a>. Written explanations are on the <a href="research.html">Research</a> page.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <aside class="reveal">
+        <div class="eyebrow">Looking ahead</div>
+        <h2>The internship I’m preparing for</h2>
+      </aside>
+      <div class="prose reveal">
+        <p>I am looking for a research or industry internship in <b>scientific machine learning or computational science</b>, where neural networks meet simulation: surrogate models, neural operators, or ML for physical systems.</p>
+        <p>The research experience above is my preparation. I can read the literature critically, design controlled experiments and build reproducible pipelines, and I want to test those skills against real engineering constraints and timelines.</p>
+        <div class="pending"><span class="badge">Upcoming</span>This section will document the internship (role, tasks, artifacts and reflection) once it’s completed.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

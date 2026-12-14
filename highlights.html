@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Highlights — Ayoub Nasr</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314151a'/><text x='16' y='21' font-family='monospace' font-size='13' fill='%23f4f2ec' text-anchor='middle'>∂u</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body data-section="highlights.html">
+<main id="main">
+
+  <header class="page-hero">
+    <div class="wrap">
+      <div class="eyebrow">Highlights</div>
+      <h1>Recognition, training and toolkit</h1>
+      <p class="lede">The milestones I’m proudest of, and the academic foundation behind the work on this site.</p>
+    </div>
+  </header>
+
+  <section style="padding-top:0;border-top:0">
+    <div class="wrap">
+      <div class="grid g4">
+        <div class="stat reveal"><div class="v"><span data-count="3.73">3.73</span></div><div class="l">Cumulative GPA / 4.0</div></div>
+        <div class="stat reveal"><div class="v">2<span class="muted" style="font-size:1.4rem"> + minor</span></div><div class="l">Degrees: CSE &amp; Applied Math, Physics minor</div></div>
+        <div class="stat reveal"><div class="v"><span data-count="4">4</span></div><div class="l">Public code repositories</div></div>
+        <div class="stat reveal"><div class="v">2025<span class="muted" style="font-size:1.4rem">→</span></div><div class="l">Undergraduate researcher</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head reveal"><div><div class="eyebrow">Milestones</div><h2>What stands out</h2></div></div>
+      <div class="grid g3">
+        <div class="card reveal">
+          <div class="k">Academic honour</div>
+          <h3>Dean’s Honor List</h3>
+          <p class="muted">Recognised for academic performance while carrying a dual degree in engineering and mathematics plus a physics minor.</p>
+        </div>
+        <div class="card reveal">
+          <div class="k">Research</div>
+          <h3>Undergraduate researcher (URVP)</h3>
+          <p class="muted">An undergraduate research role in the Department of Mathematics, working on neural PDE solvers with two faculty advisors. <a href="experience.html">Details →</a></p>
+        </div>
+        <div class="card reveal">
+          <div class="k">Open work</div>
+          <h3>Research in public</h3>
+          <p class="muted">Code is published on GitHub, and explanations are written as interactive chapters on this site. <a href="research.html">Read them →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <aside class="reveal">
+        <div class="eyebrow">Academic foundation</div>
+        <h2>Coursework that shows up in my work</h2>
+        <p class="muted">Where each course shows up in my projects and research.</p>
+      </aside>
+      <div class="reveal">
+        <div class="grid g2" id="courses"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <aside class="reveal"><div class="eyebrow">Toolkit</div><h2>Tools I use</h2></aside>
+      <div class="grid" style="gap:28px">
+        <div class="reveal"><div class="k mono muted" style="font-size:12px;margin-bottom:10px">LANGUAGES</div><div class="chips"><span class="chip">Python</span><span class="chip">C++</span><span class="chip">C</span><span class="chip">C#</span><span class="chip">SQL</span><span class="chip">R</span></div></div>
+        <div class="reveal"><div class="k mono muted" style="font-size:12px;margin-bottom:10px">MACHINE LEARNING &amp; MATH</div><div class="chips"><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">scikit-learn</span><span class="chip">NumPy</span><span class="chip">SciPy</span><span class="chip">Pandas</span><span class="chip">MATLAB</span></div></div>
+        <div class="reveal"><div class="k mono muted" style="font-size:12px;margin-bottom:10px">SYSTEMS &amp; TOOLS</div><div class="chips"><span class="chip">FastAPI</span><span class="chip">SQLite</span><span class="chip">Git</span><span class="chip">Linux</span><span class="chip">CUDA</span><span class="chip">LaTeX</span></div></div>
+        <div class="reveal"><div class="k mono muted" style="font-size:12px;margin-bottom:10px">LANGUAGES SPOKEN</div><div class="chips"><span class="chip">Arabic · native</span><span class="chip">English · fluent</span></div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script>
+const courses = [
+  ["Numerical Computing", "Finite-difference schemes and stability for Perona–Malik diffusion and the live Burgers solver on the home page."],
+  ["Numerical Linear Algebra", "POD and spectral analysis of Burgers solutions; the primal–dual solver for TV denoising."],
+  ["Machine Learning & Data Science", "PINNs, neural operators and the DnCNN denoiser, and how they behave outside their training distribution."],
+  ["Linear Algebra", "The language of every decomposition I use, from Fourier modes to POD."],
+  ["Probability & Statistics", "Belief updates in the Battleship AI; noise models and multi-seed reporting in my experiments."],
+  ["Statistical Mechanics", "My route into computational and statistical physics, one of my long-term research interests."],
+  ["GPU Computing (CUDA)", "Understanding the CPU/GPU/FPGA trade-offs behind the FYP quantum testbed."],
+  ["Algorithms & Data Structures", "Binomial heaps and hashing for O(1) target retrieval in the Battleship AI."]
+];
+document.getElementById("courses").innerHTML = courses.map(([c, u]) =>
+  `<div class="card hoverable" style="padding:18px 20px"><h4 style="margin:0 0 6px">${c}</h4><p class="muted" style="margin:0;font-size:14.5px">${u}</p></div>`).join("");
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reflection &amp; Growth — Ayoub Nasr</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314151a'/><text x='16' y='21' font-family='monospace' font-size='13' fill='%23f4f2ec' text-anchor='middle'>∂u</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body data-section="growth.html">
+<main id="main">
+
+  <header class="page-hero">
+    <div class="wrap">
+      <div class="eyebrow">Reflection &amp; Growth</div>
+      <h1>How the pieces connect</h1>
+      <p class="lede">Looking back across my research, projects and Final Year Project: what I’m good at, where I struggled, how skills moved from one problem to the next, and where they take me.</p>
+    </div>
+  </header>
+
+  <section style="padding-top:0;border-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><div class="eyebrow">Transfer map</div><h2>Every skill, every place I used it</h2></div>
+        <p>Click a skill or an experience to trace its connections. Most skills appear in more than one place, and that carry-over is where I learned the most.</p>
+      </div>
+      <div class="tmap reveal" id="tmap">
+        <svg id="tlines" aria-hidden="true"></svg>
+        <div class="col" id="skills"><h4>Skills &amp; knowledge</h4></div>
+        <div class="col" id="exps"><h4>Where I applied them</h4></div>
+      </div>
+      <p class="muted mono" id="tcap" style="font-size:13px;margin-top:20px;min-height:1.6em"></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <aside class="reveal"><div class="eyebrow">Self-assessment</div><h2>Strengths</h2></aside>
+      <div class="grid" style="gap:16px">
+        <div class="card reveal"><div class="k">Strength 01</div><h3>Turning mathematics into design decisions</h3><p class="muted" style="margin:0">I rarely start from “which model is best?” I start from “what does the problem’s structure require?” In the Burgers study, the solution’s Fourier spectrum set the size of the input encoding, and its symmetry became a hard constraint rather than something the network had to learn.</p></div>
+        <div class="card reveal"><div class="k">Strength 02</div><h3>Experimental discipline</h3><p class="muted" style="margin:0">Pre-registered predictions, one change at a time, five seeds per configuration and a unit-tested benchmark pipeline. I care about whether a result is <em>true</em>, not only whether it looks good.</p></div>
+        <div class="card reveal"><div class="k">Strength 03</div><h3>Carrying research through to a working system</h3><p class="muted" style="margin:0">The denoising benchmark didn’t stop at a results table. It became an API with an automatic router, because a result only matters if someone can use it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <aside class="reveal"><div class="eyebrow">Self-assessment</div><h2>Challenges</h2></aside>
+      <div class="grid" style="gap:16px">
+        <div class="card reveal"><div class="k">Challenge 01 · Scoping</div><h3>Problems that don’t come well-posed</h3><p class="muted">Our FYP started in a field with no agreed-upon benchmark problem. The literature on distributed quantum computing is broad and fast-moving, and it was tempting to try to cover all of it.</p><p style="margin:0"><b>What I changed:</b> we compiled the open problems explicitly and chose one question a three-person team could answer in a year: scale out or scale up. I now write the research question down before I write any code.</p></div>
+        <div class="card reveal"><div class="k">Challenge 02 · Being wrong in public</div><h3>When predictions fail</h3><p class="muted">In the Burgers study, some of my pre-registered predictions about representability didn’t hold. My first instinct was to adjust the experiment until they did.</p><p style="margin:0"><b>What I changed:</b> I reported the failures. Each one pointed to a gap in my reasoning, and that turned into one of the axes of my diagnostic framework.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <aside class="reveal"><div class="eyebrow">Perspectives</div><h2>Learning from others</h2></aside>
+      <div class="grid g2">
+        <div class="card reveal"><div class="k">Advisors</div><h4 style="margin-top:8px">Literature as a conversation</h4><p class="muted" style="margin:0;font-size:15px">Regular meetings with Prof. Moufawad and Prof. Nassif taught me to read a paper for its assumptions, not just its results. That is how I came to see neural operators and PINNs as answers to different questions.</p></div>
+        <div class="card reveal"><div class="k">Teammates</div><h4 style="margin-top:8px">Three people, three backends</h4><p class="muted" style="margin:0;font-size:15px">On the FYP, splitting CPU, GPU and FPGA emulation across the team only works if the interfaces are agreed early. Working this way made me write things down for others, not only for myself.</p></div>
+        <div class="card reveal"><div class="k">Users</div><h4 style="margin-top:8px">The person with a noisy photo</h4><p class="muted" style="margin:0;font-size:15px">Building the denoising service forced a user’s view: they don’t know their noise level and don’t want to choose an algorithm. The router exists because of that perspective.</p></div>
+        <div class="card reveal"><div class="k">Society</div><h4 style="margin-top:8px">Why simulation matters</h4><p class="muted" style="margin:0;font-size:15px">Faster, trustworthy PDE solvers speed up climate, energy and engineering design. Trustworthy is the key word. A solver that fails silently is worse than a slow one, which is why I focus on diagnosing failures.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <aside class="reveal"><div class="eyebrow">Future application</div><h2>Where this takes me</h2></aside>
+      <div class="timeline reveal">
+        <div class="tl-item now"><div class="when">2026 – 2027</div><h4>Finish the FYP and publish the framework</h4><p>Apply my experimental discipline to the quantum testbed’s scaling study, and write up the diagnostic framework as a full chapter series here.</p></div>
+        <div class="tl-item next"><div class="when">Summer 2027</div><h4>A research or industry internship</h4><p>Test these methods against real engineering constraints in scientific ML or computational science.</p></div>
+        <div class="tl-item next"><div class="when">2028 →</div><h4>Graduate research</h4><p>Graduate study at the boundary of machine learning, numerical analysis and computational and statistical physics, designing learning methods that respect the structure of the physics they model.</p></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script>
+const skills = [
+  ["pde", "Numerical PDEs", "Numerical Computing"],
+  ["opt", "Optimization", "Primal–dual, gradient methods"],
+  ["dl", "Deep learning", "PyTorch, ML & Data Science"],
+  ["exp", "Experimental design", "Seeds, ablations, pre-registration"],
+  ["prob", "Probability & statistics", "Belief updates, noise models"],
+  ["dsa", "Algorithms & data structures", "Heaps, hashing"],
+  ["sys", "Systems engineering", "APIs, logging, interfaces"],
+  ["hw", "Parallel hardware", "GPU (CUDA), FPGA"],
+];
+const exps = [
+  ["urvp", "Undergraduate research", "AUB Mathematics", "experience.html"],
+  ["burg", "Burgers structure study", "PINNs", "projects.html#burgers"],
+  ["den", "Denoising benchmark", "PDE vs. learned", "projects.html#denoise"],
+  ["rout", "Solver-router service", "FastAPI", "projects.html#router"],
+  ["bat", "Battleship AI", "C", "projects.html#battleship"],
+  ["fyp", "FYP quantum testbed", "Distributed QC", "fyp.html"],
+];
+const links = { pde: ["urvp", "burg", "den"], opt: ["burg", "den"], dl: ["urvp", "burg", "den", "rout"], exp: ["burg", "den", "fyp"], prob: ["bat", "den"], dsa: ["bat", "rout"], sys: ["rout", "fyp"], hw: ["fyp"] };
+const pairs = Object.entries(links).flatMap(([s, es]) => es.map(e => [s, e]));
+
+const map = document.getElementById("tmap"), svg = document.getElementById("tlines"), cap = document.getElementById("tcap");
+document.getElementById("skills").insertAdjacentHTML("beforeend", skills.map(([id, n, d]) => `<button class="node" data-id="${id}" data-side="s" style="text-align:left;font:inherit;color:inherit">${n}<small>${d}</small></button>`).join(""));
+document.getElementById("exps").insertAdjacentHTML("beforeend", exps.map(([id, n, d]) => `<button class="node" data-id="${id}" data-side="e" style="text-align:left;font:inherit;color:inherit">${n}<small>${d}</small></button>`).join(""));
+const nodeEl = (id) => map.querySelector(`.node[data-id="${id}"]`);
+
+function drawLines() {
+  const R = map.getBoundingClientRect();
+  svg.innerHTML = pairs.map(([s, e]) => {
+    const a = nodeEl(s).getBoundingClientRect(), b = nodeEl(e).getBoundingClientRect();
+    const x1 = a.right - R.left, y1 = a.top + a.height / 2 - R.top, x2 = b.left - R.left, y2 = b.top + b.height / 2 - R.top, mx = (x1 + x2) / 2;
+    return `<path data-s="${s}" data-e="${e}" d="M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}"/>`;
+  }).join("");
+  if (sel) focus(sel);
+}
+let sel = null;
+function focus(id) {
+  const side = nodeEl(id).dataset.side;
+  const related = new Set([id]);
+  svg.querySelectorAll("path").forEach(p => {
+    const on = (side === "s" ? p.dataset.s : p.dataset.e) === id;
+    p.classList.toggle("on", on);
+    if (on) related.add(side === "s" ? p.dataset.e : p.dataset.s);
+  });
+  map.querySelectorAll(".node").forEach(n => n.classList.toggle("on", related.has(n.dataset.id)));
+  map.classList.add("focus");
+  if (side === "s") {
+    const s = skills.find(x => x[0] === id);
+    cap.textContent = `${s[1]} → used in ${related.size - 1} place${related.size > 2 ? "s" : ""}: ${links[id].map(e => exps.find(x => x[0] === e)[1]).join(", ")}`;
+  } else {
+    const e = exps.find(x => x[0] === id);
+    cap.innerHTML = `${e[1]} draws on ${related.size - 1} skills · <a href="${e[3]}">open →</a>`;
+  }
+}
+function clear() { sel = null; map.classList.remove("focus"); map.querySelectorAll(".on").forEach(n => n.classList.remove("on")); cap.textContent = ""; }
+map.addEventListener("click", (ev) => {
+  const n = ev.target.closest(".node"); if (!n) return;
+  if (sel === n.dataset.id) return clear();
+  sel = n.dataset.id; focus(sel);
+});
+window.addEventListener("resize", drawLines);
+map.addEventListener("transitionend", (e) => e.target === map && drawLines());
+window.addEventListener("load", drawLines);
+document.fonts && document.fonts.ready.then(drawLines);
+drawLines();
+setTimeout(() => { if (!sel) { sel = "pde"; focus("pde"); } }, 900);
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayoub Nasr — Scientific Machine Learning</title>
+<meta name="description" content="Ayoub Nasr: Computer Science Engineering and Applied Mathematics at AUB. Research in scientific machine learning: neural networks for PDEs.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314151a'/><text x='16' y='21' font-family='monospace' font-size='13' fill='%23f4f2ec' text-anchor='middle'>∂u</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+<script src="assets/burgers.js" defer></script>
+</head>
+<body data-section="index.html">
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Computer Science Engineering · Applied Mathematics · Physics</div>
+        <h1>Teaching neural networks the <em>structure</em> of physics.</h1>
+        <p class="lede">I’m Ayoub Nasr, an engineering and mathematics student at the American University of Beirut. My research is in scientific machine learning: I study how the properties of a PDE should shape the neural network that solves it.</p>
+        <div class="btn-row">
+          <a class="btn" href="research.html">Read my research notes →</a>
+          <a class="btn ghost" href="projects.html">See projects</a>
+        </div>
+        <div class="facts">
+          <span><span class="dot live"></span>&nbsp; Undergraduate researcher, AUB Mathematics</span>
+          <span>GPA 3.73 / 4.0 · Dean’s Honor List</span>
+          <span>Class of 2028</span>
+        </div>
+      </div>
+
+      <figure class="sim" style="margin:0" aria-label="Interactive simulation of the viscous Burgers equation">
+        <div class="sim-head">
+          <span class="eq">u<sub>t</sub> + u u<sub>x</sub> = ν u<sub>xx</sub></span>
+          <span>live solver · t = <output id="tOut">0.00</output></span>
+        </div>
+        <canvas id="burgers"></canvas>
+        <div class="sim-ctrl">
+          <label>ν <input id="nu" type="range" min="-3" max="-0.7" step="0.01" value="-2.4" aria-label="Viscosity"> <output id="nuOut"></output></label>
+          <button id="play">pause</button>
+          <button id="reset">new wave</button>
+        </div>
+        <div class="sim-hint">↳ drag on the curve to sculpt the wave. Low ν: it steepens into a shock. High ν: diffusion smooths it out.</div>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">Who I am, what I learned, where I’m heading</div>
+          <h2>The short version</h2>
+        </div>
+      </div>
+      <div class="grid g3">
+        <div class="card reveal">
+          <div class="k">01 · Foundation</div>
+          <h3>An engineer trained as a mathematician</h3>
+          <p class="muted">A dual degree in CSE and Applied Mathematics with a physics minor. Numerical computing, linear algebra and statistical mechanics taught me to look for the structure in a problem before choosing a tool.</p>
+        </div>
+        <div class="card reveal">
+          <div class="k">02 · Practice</div>
+          <h3>Research that names its failures</h3>
+          <p class="muted">In my PDE work I write predictions down before running experiments, change one thing at a time and report what didn’t work. That habit now shapes how I approach every project, from denoising to quantum computing.</p>
+        </div>
+        <div class="card reveal">
+          <div class="k">03 · Direction</div>
+          <h3>Toward graduate research in SciML</h3>
+          <p class="muted">I’m building a diagnostic framework for neural PDE solvers and documenting it openly here. My goal is graduate study at the boundary of machine learning, numerical analysis and computational physics.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">Portfolio</div>
+          <h2>Explore</h2>
+        </div>
+        <p>Every section of this portfolio, with evidence and reflection on each.</p>
+      </div>
+      <div class="grid g3">
+        <a class="card reveal" href="research.html"><span class="arrow">↗</span><div class="k">Research</div><h3>Neural networks for PDEs</h3><p class="muted">Interactive chapters, from first principles to experiments, plus the framework I’m developing.</p></a>
+        <a class="card reveal" href="fyp.html"><span class="arrow">↗</span><div class="k">Final Year Project</div><h3>Virtual testbed for distributed quantum computing</h3><p class="muted">Emulating neutral-atom QPU nodes on CPUs, GPUs and FPGAs.</p></a>
+        <a class="card reveal" href="projects.html"><span class="arrow">↗</span><div class="k">Projects</div><h3>From shocks to Battleship</h3><p class="muted">PINN structure studies, a PDE vs. learned denoising benchmark, a solver-routing service and a probabilistic game AI.</p></a>
+        <a class="card reveal" href="experience.html"><span class="arrow">↗</span><div class="k">Internship &amp; Experience</div><h3>Undergraduate research at AUB</h3><p class="muted">My research role in the Mathematics Department, and the internship I’m preparing for.</p></a>
+        <a class="card reveal" href="highlights.html"><span class="arrow">↗</span><div class="k">Highlights</div><h3>Recognition &amp; toolkit</h3><p class="muted">Dean’s Honor List, coursework and the tools I use day to day.</p></a>
+        <a class="card reveal" href="growth.html"><span class="arrow">↗</span><div class="k">Reflection &amp; Growth</div><h3>How the pieces connect</h3><p class="muted">Strengths, challenges and an interactive map of how each skill carried into new problems.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <aside class="reveal">
+        <div class="eyebrow">Trajectory</div>
+        <h2>The path so far</h2>
+        <p class="muted">Each step built on the one before it.</p>
+      </aside>
+      <div class="timeline reveal">
+        <div class="tl-item"><div class="when">2023</div><h4>Started at AUB</h4><p>Began a dual degree in Computer Science &amp; Engineering and Applied Mathematics, and later added a physics minor.</p></div>
+        <div class="tl-item"><div class="when">2024 – 2025</div><h4>Core foundations</h4><p>Algorithms, numerical computing, linear algebra, probability and GPU computing. The Battleship AI project turned probability and data structures into a working system.</p></div>
+        <div class="tl-item"><div class="when">2025</div><h4>Undergraduate research (URVP)</h4><p>Joined the Mathematics Department to study neural PDE solvers: PINNs, DeepONet and Fourier Neural Operators.</p></div>
+        <div class="tl-item"><div class="when">2025 – 2026</div><h4>From PDEs to images and back</h4><p>Applied PDE thinking to image denoising (Perona–Malik, TV), then ran a controlled structure study of PINNs on the Burgers equation.</p></div>
+        <div class="tl-item now"><div class="when">Now · 2026 – 2027</div><h4>Final Year Project &amp; framework</h4><p>Building a virtual testbed for distributed quantum computing with my team, while writing up a diagnostic framework for neural PDE solvers.</p></div>
+        <div class="tl-item next"><div class="when">Next · 2028</div><h4>Graduate research</h4><p>Graduate study in scientific machine learning and computational physics.</p></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

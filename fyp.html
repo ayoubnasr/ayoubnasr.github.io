@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Year Project — Ayoub Nasr</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314151a'/><text x='16' y='21' font-family='monospace' font-size='13' fill='%23f4f2ec' text-anchor='middle'>∂u</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body data-section="fyp.html">
+<main id="main">
+
+  <header class="page-hero">
+    <div class="wrap">
+      <div class="eyebrow">Final Year Project · 2026 – 2027 <span class="badge">In progress</span></div>
+      <h1>A virtual testbed for distributed quantum computing</h1>
+      <p class="lede">Today’s quantum processors are small. One path to scale is to network many of them. Our project builds virtual neutral-atom QPU nodes, emulated on CPUs, GPUs and FPGAs, to study how a distributed quantum computer should grow.</p>
+      <div class="meta-row">
+        <span>Team&nbsp; <b>Ayoub Nasr · Mohammad Daouk · Tarek Bshinnati</b></span>
+        <span>Supervisor&nbsp; <b>Dr. Mahdi Chehimi</b></span>
+        <span>Hardware&nbsp; <b>CPU · GPU · FPGA</b></span>
+      </div>
+    </div>
+  </header>
+
+  <section style="padding-top:0;border-top:0">
+    <div class="wrap">
+      <div class="card qpu reveal" style="padding:0">
+        <div class="side">
+          <div class="eyebrow">The central question</div>
+          <h3>Scale out, or scale up?</h3>
+          <p class="muted" style="font-size:15.5px">With the same total number of qubits, is it more efficient to network <em>many small</em> QPU nodes or <em>a few large</em> ones? More nodes mean more entanglement links between them. Larger nodes are harder to build and to emulate.</p>
+          <div class="seg" id="seg" role="group" aria-label="Topology">
+            <button data-n="8" class="on">8 × 4 qubits</button>
+            <button data-n="4">4 × 8</button>
+            <button data-n="2">2 × 16</button>
+          </div>
+          <p class="mono muted" style="font-size:12.5px;margin-top:14px" id="qinfo"></p>
+          <p class="muted" style="font-size:13px;margin:0">Conceptual illustration. Results will be added as the testbed runs.</p>
+        </div>
+        <svg id="qsvg" viewBox="0 0 520 300" role="img" aria-label="Diagram of QPU nodes linked by entanglement channels"></svg>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <aside class="reveal">
+        <div class="eyebrow">Project record</div>
+        <h2>Contents</h2>
+        <p class="muted">This page grows as the project does. Sections marked <span class="badge">In progress</span> will be filled in as each milestone is reached.</p>
+      </aside>
+      <div class="prose">
+        <h3 id="problem" style="margin-top:0">1 · Problem &amp; motivation</h3>
+        <p>Single quantum processors are limited in qubit count, connectivity and error rates. Distributed quantum computing links several processing units with quantum and classical channels so that together they can run larger circuits. Before such systems are built physically, a faithful <em>virtual</em> testbed lets us compare architectures cheaply and repeatably.</p>
+
+        <h3 id="lit">2 · Literature review</h3>
+        <p>We surveyed distributed quantum computing architectures, emulation of QPU nodes and the role of FPGAs in the physical networking layer. Reviewing FPGA-based quantum circuit simulators against CPU and GPU baselines, we found that FPGA advantages appear only at <b>small qubit counts</b>. That finding shaped how we split work across hardware in the testbed.</p>
+        <div class="pending"><span class="badge">In progress</span>Summary of the full literature review and the open problems we compiled.</div>
+
+        <h3 id="arch">3 · System architecture</h3>
+        <div class="pending"><span class="badge">In progress</span>Architecture diagram: virtual neutral-atom nodes, the inter-node link model and the CPU / GPU / FPGA mapping.</div>
+
+        <h3 id="method">4 · Methodology &amp; my role</h3>
+        <div class="pending"><span class="badge">In progress</span>Experimental design, metrics and each team member’s responsibilities.</div>
+
+        <h3 id="results">5 · Results</h3>
+        <div class="pending"><span class="badge">In progress</span>Scaling experiments comparing scale-out and scale-up configurations.</div>
+
+        <h3 id="artifacts">6 · Artifacts</h3>
+        <div class="grid g2" style="margin-top:8px">
+          <div class="card" style="padding:20px"><div class="k">Report</div><h4 style="margin:8px 0 4px">Project report summary</h4><p class="muted" style="font-size:14.5px;margin:0">A condensed version of the full report. Coming soon.</p></div>
+          <div class="card" style="padding:20px"><div class="k">Poster &amp; demo</div><h4 style="margin:8px 0 4px">Poster, slides and testbed demo</h4><p class="muted" style="font-size:14.5px;margin:0">To be published after the presentation.</p></div>
+        </div>
+
+        <h3 id="reflection">7 · Reflection</h3>
+        <p>The first lesson came before any code: a field this young doesn’t hand you a well-posed problem. We had to read widely, list the open problems and argue about which ones a three-person team could answer within a year. Compared with my PDE research, where the equation fixes the question, here <em>defining the question</em> was the main engineering task.</p>
+        <p>My PDE research also shaped my approach. I treat each emulation backend the way I treat a numerical solver: what can it represent exactly, where does it approximate, and what does that cost? This framing helped me read the FPGA literature critically rather than take speed-up claims at face value.</p>
+        <div class="pending"><span class="badge">In progress</span>Teamwork, supervisor feedback and what I would do differently will be added at the end of the project.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script>
+(function(){
+  const svg=document.getElementById("qsvg"), info=document.getElementById("qinfo");
+  function draw(n){
+    const q=32/n, cx=260, cy=150, R=n===2?120:n===4?110:115, ns="http://www.w3.org/2000/svg";
+    const pts=[...Array(n)].map((_,i)=>{const a=-Math.PI/2+2*Math.PI*i/n;return [cx+R*Math.cos(a),cy+R*Math.sin(a)]});
+    let h="";
+    let links=0;
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){links++;h+=`<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[j][0]}" y2="${pts[j][1]}" stroke="var(--accent)" stroke-opacity=".45" stroke-dasharray="4 4"><animate attributeName="stroke-dashoffset" from="16" to="0" dur="1s" repeatCount="indefinite"/></line>`}
+    const size=n===2?92:n===4?66:44;
+    pts.forEach(([x,y],k)=>{
+      h+=`<rect x="${x-size/2}" y="${y-size/2}" width="${size}" height="${size}" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>`;
+      const g=Math.ceil(Math.sqrt(q)), s=size/(g+1);
+      for(let i=0;i<q;i++){const r=Math.floor(i/g),c=i%g;h+=`<circle cx="${x-size/2+s*(c+1)}" cy="${y-size/2+s*(r+1)}" r="${Math.max(2.2,s*.18)}" fill="var(--cool)"/>`}
+      h+=`<text x="${x}" y="${y+size/2+15}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--muted)">QPU ${k+1}</text>`;
+    });
+    svg.innerHTML=h;
+    info.textContent=`${n} nodes · ${q} qubits each · ${links} inter-node link${links>1?"s":""} (fully connected)`;
+  }
+  document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#seg button").forEach(x=>x.classList.toggle("on",x===b));draw(+b.dataset.n)});
+  draw(8);
+})();
+</script>
+</body>
+</html>

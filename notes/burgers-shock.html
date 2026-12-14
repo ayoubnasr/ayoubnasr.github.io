@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch. 1 · A shock in one dimension — Ayoub Nasr</title>
+<meta name="description" content="An interactive introduction to the viscous Burgers equation: characteristics, the Hopf–Cole transform, and why shocks are hard for neural networks.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.querySelector('.article'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314151a'/><text x='16' y='21' font-family='monospace' font-size='13' fill='%23f4f2ec' text-anchor='middle'>∂u</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-root="../" data-section="research.html">
+<main id="main">
+
+  <header class="page-hero">
+    <div class="wrap">
+      <div class="eyebrow"><a href="../research.html" style="text-decoration:none">Research notebook</a> · Chapter 01</div>
+      <h1 style="max-width:20ch">A shock in one dimension</h1>
+      <p class="lede">The viscous Burgers equation is the simplest PDE where a smooth wave can turn into a near-discontinuity. That makes it the standard first stress test for neural PDE solvers, and the right place to start.</p>
+      <div class="meta-row"><span>Reading time&nbsp; <b>~10 min</b></span><span>Interactive&nbsp; <b>exact solution + spectrum</b></span></div>
+    </div>
+  </header>
+
+  <section style="padding-top:0;border-top:0">
+    <div class="article">
+      <nav class="toc" aria-label="On this page">
+        <div class="eyebrow" style="margin-bottom:10px">On this page</div>
+        <a href="#equation">The equation</a>
+        <a href="#characteristics">Characteristics &amp; breaking</a>
+        <a href="#hopf-cole">The Hopf–Cole transform</a>
+        <a href="#explore">Explore the solution</a>
+        <a href="#networks">Why networks struggle</a>
+        <a href="#next">What comes next</a>
+      </nav>
+
+      <h2 id="equation" style="margin-top:0">The equation</h2>
+      <p>For a velocity-like field \(u(x,t)\) and viscosity \(\nu>0\), the viscous Burgers equation reads</p>
+      <div class="math">$$ u_t + u\,u_x = \nu\,u_{xx}. $$</div>
+      <p>Two effects compete. The nonlinear term \(u\,u_x\) is <em>advection by the solution itself</em>: points where \(u\) is large move faster than points where it is small, so the wave steepens. The term \(\nu\,u_{xx}\) is <em>diffusion</em>, which smooths gradients out. The balance between the two decides everything that follows.</p>
+      <p>Throughout this chapter we use the benchmark that appears in almost every PINN paper:</p>
+      <div class="math">$$ u(x,0) = -\sin(\pi x),\qquad x\in[-1,1],\qquad u(\pm1,t)=0. $$</div>
+
+      <h2 id="characteristics">Characteristics and wave breaking</h2>
+      <p>Switch diffusion off (\(\nu = 0\)). Along curves with \(\dot x = u\), the solution is constant: \(\tfrac{d}{dt}u(x(t),t) = u_t + u\,u_x = 0\). Each point of the initial wave travels in a straight line at its own speed. Where faster points are behind slower ones, the lines <em>cross</em>, and the solution would have to take two values at once.</p>
+      <p>The first crossing happens at the breaking time</p>
+      <div class="math">$$ t^\ast = \frac{-1}{\min_x u_0'(x)} = \frac{1}{\pi} \approx 0.318, $$</div>
+      <p>at \(x = 0\), where \(u_0' = -\pi\cos(\pi x)\) is most negative. From then on, the inviscid solution contains a true shock. With \(\nu>0\), diffusion keeps the front smooth, but its width shrinks in proportion to \(\nu\).</p>
+      <div class="callout"><span class="k">Intuition</span><p>Viscosity doesn’t stop the shock from forming. It sets how <em>thin</em> the shock is. Halve \(\nu\) and the front gets roughly twice as steep.</p></div>
+
+      <h2 id="hopf-cole">The Hopf–Cole transform</h2>
+      <p>Burgers is nonlinear, yet it has an exact solution. Substitute</p>
+      <div class="math">$$ u = -2\nu\,\frac{\varphi_x}{\varphi} $$</div>
+      <p>and the equation becomes the linear heat equation \(\varphi_t = \nu\,\varphi_{xx}\). We can solve that with the heat kernel and map back. For our initial condition this gives</p>
+      <div class="math">$$ u(x,t) = -\,\frac{\displaystyle\int_{-\infty}^{\infty} \sin\!\big(\pi(x-\eta)\big)\, f(x-\eta)\, e^{-\eta^2/4\nu t}\, d\eta}{\displaystyle\int_{-\infty}^{\infty} f(x-\eta)\, e^{-\eta^2/4\nu t}\, d\eta}, \qquad f(y) = e^{-\cos(\pi y)/2\pi\nu}. $$</div>
+      <p>This exact reference is what makes Burgers so useful for research. We can measure a neural network’s error against the truth, rather than against another numerical approximation.</p>
+      <div class="callout cool"><span class="k">Numerical note</span><p>For small \(\nu\), \(f\) contains numbers like \(e^{50}\). The figure below evaluates both integrals in log space (the log-sum-exp trick) so they don’t overflow.</p></div>
+
+      <h2 id="explore">Explore the solution</h2>
+      <p>Move the sliders. Watch the front steepen past \(t^\ast\), and watch the right panel. The Fourier spectrum shows how much energy sits in each frequency. A smooth solution’s spectrum drops fast. A sharp front leaves energy in the high frequencies.</p>
+
+      <figure class="figure wide" id="fig">
+        <div class="fig-body">
+          <div><canvas id="cu" aria-label="Exact solution u(x,t)"></canvas></div>
+          <div><canvas id="cs" aria-label="Fourier spectrum of the solution"></canvas></div>
+        </div>
+        <div class="ctrls">
+          <label>viscosity ν = <output id="nv"></output><input id="ns" type="range" min="-2.5" max="-0.5" step="0.01" value="-2.0"></label>
+          <label>time t = <output id="tv"></output><input id="ts" type="range" min="0" max="1" step="0.005" value="0.5"></label>
+        </div>
+        <figcaption><b>Figure 1.</b> Left: the exact Hopf–Cole solution (solid) and the initial condition (dashed). Right: \(\log_{10}|\hat u_k|\) against wavenumber \(k\). The lowest viscosity on the slider, \(\nu = 0.01/\pi\), is the standard PINN benchmark.</figcaption>
+      </figure>
+
+      <h2 id="networks">Why neural networks struggle here</h2>
+      <p>A standard multilayer perceptron trained by gradient descent learns low frequencies first and high frequencies slowly, if at all. This is known as <em>spectral bias</em>. Look at the spectrum again. As \(\nu\) shrinks, the solution needs more and more high-frequency content, exactly the part a plain network is slowest to learn.</p>
+      <p>That observation drives my research question. If the PDE tells us in advance how wide the spectrum will be, how thin the front is and where it sits, then those facts should inform the architecture. Input encodings can be sized to the spectrum, coordinates can be stretched around the front, and symmetries can be enforced exactly rather than learned.</p>
+      <blockquote>Before we tune a network, we should ask what the equation already tells us about its solution.</blockquote>
+
+      <h2 id="next">What comes next</h2>
+      <p>Chapter 2 puts this to the test. It changes one design choice at a time on a physics-informed network and compares each against a baseline over several random seeds, to see which PDE-derived choices actually help and which predictions turned out wrong.</p>
+      <p><a class="btn ghost" href="../research.html">← Back to the notebook</a></p>
+    </div>
+  </section>
+
+</main>
+<script>
+(function () {
+  const cu = document.getElementById("cu"), cs = document.getElementById("cs");
+  const ns = document.getElementById("ns"), ts = document.getElementById("ts");
+  const nv = document.getElementById("nv"), tv = document.getElementById("tv");
+  const N = 256, xs = Float64Array.from({ length: N }, (_, i) => -1 + (2 * i) / N);
+
+  function solve(nu, t) {
+    const u = new Float64Array(N);
+    if (t < 1e-4) { for (let i = 0; i < N; i++) u[i] = -Math.sin(Math.PI * xs[i]); return u; }
+    const L = Math.sqrt(4 * nu * t * (1 / (Math.PI * nu) + 30)), M = 1400, h = (2 * L) / M;
+    const a = 1 / (2 * Math.PI * nu), b = 1 / (4 * nu * t);
+    const lw = new Float64Array(M + 1);
+    for (let i = 0; i < N; i++) {
+      const x = xs[i]; let mx = -Infinity;
+      for (let j = 0; j <= M; j++) { const e = -L + j * h; lw[j] = -a * Math.cos(Math.PI * (x - e)) - b * e * e; if (lw[j] > mx) mx = lw[j]; }
+      let num = 0, den = 0;
+      for (let j = 0; j <= M; j++) { const e = -L + j * h, w = Math.exp(lw[j] - mx) * (j === 0 || j === M ? 0.5 : 1); num += Math.sin(Math.PI * (x - e)) * w; den += w; }
+      u[i] = -num / den;
+    }
+    return u;
+  }
+  function spectrum(u) {
+    const K = N / 2, s = new Float64Array(K);
+    for (let k = 1; k < K; k++) { let re = 0, im = 0; for (let n = 0; n < N; n++) { const ph = (-2 * Math.PI * k * n) / N; re += u[n] * Math.cos(ph); im += u[n] * Math.sin(ph); } s[k] = Math.log10(Math.max(1e-14, Math.hypot(re, im) / N)); }
+    return s;
+  }
+  function setup(c) {
+    const d = Math.min(2, devicePixelRatio || 1), r = c.getBoundingClientRect();
+    c.width = r.width * d; c.height = r.height * d; const x = c.getContext("2d"); x.setTransform(d, 0, 0, d, 0, 0); return [x, r.width, r.height];
+  }
+  function axes(ctx, W, H, label) {
+    ctx.strokeStyle = cssVar("--line"); ctx.lineWidth = 1; ctx.strokeRect(36.5, 10.5, W - 46, H - 40);
+    ctx.fillStyle = cssVar("--muted"); ctx.font = "11px " + cssVar("--mono"); ctx.fillText(label, 42, 24);
+  }
+  function draw() {
+    const nu = Math.pow(10, +ns.value), t = +ts.value;
+    nv.textContent = nu < 0.0033 && nu > 0.0031 ? "0.01/π" : nu.toPrecision(2);
+    tv.textContent = t.toFixed(3) + (Math.abs(t - 1 / Math.PI) < 0.01 ? "  ≈ t*" : "");
+    const u = solve(nu, t);
+    // solution
+    let [ctx, W, H] = setup(cu); ctx.clearRect(0, 0, W, H); axes(ctx, W, H, "u(x, t)");
+    const X = (x) => 36 + ((x + 1) / 2) * (W - 46), Y = (v) => 10 + (H - 40) * (0.5 - v / 2.4);
+    ctx.strokeStyle = cssVar("--line"); ctx.beginPath(); ctx.moveTo(36, Y(0)); ctx.lineTo(W - 10, Y(0)); ctx.stroke();
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = cssVar("--muted"); ctx.beginPath();
+    for (let i = 0; i <= 200; i++) { const x = -1 + i / 100; i ? ctx.lineTo(X(x), Y(-Math.sin(Math.PI * x))) : ctx.moveTo(X(x), Y(-Math.sin(Math.PI * x))); } ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = cssVar("--accent"); ctx.lineWidth = 2.2; ctx.beginPath();
+    for (let i = 0; i < N; i++) i ? ctx.lineTo(X(xs[i]), Y(u[i])) : ctx.moveTo(X(xs[i]), Y(u[i]));
+    ctx.lineTo(X(1), Y(0)); ctx.stroke();
+    ctx.fillStyle = cssVar("--muted"); ctx.fillText("−1", 30, H - 14); ctx.fillText("0", X(0) - 3, H - 14); ctx.fillText("1", W - 14, H - 14); ctx.fillText("x", W / 2 + 30, H - 14);
+    // spectrum
+    const s = spectrum(u);
+    [ctx, W, H] = setup(cs); ctx.clearRect(0, 0, W, H); axes(ctx, W, H, "log₁₀ |û_k|");
+    const SX = (k) => 36 + (k / (N / 2)) * (W - 46), SY = (v) => 10 + (H - 40) * (-v / 14);
+    ctx.strokeStyle = cssVar("--line"); ctx.setLineDash([2, 4]);
+    [-4, -8, -12].forEach((v) => { ctx.beginPath(); ctx.moveTo(36, SY(v)); ctx.lineTo(W - 10, SY(v)); ctx.stroke(); ctx.fillStyle = cssVar("--muted"); ctx.fillText(v, 12, SY(v) + 4); });
+    ctx.setLineDash([]);
+    ctx.fillStyle = cssVar("--cool");
+    for (let k = 1; k < N / 2; k++) { const y = SY(Math.max(-14, s[k])); ctx.fillRect(SX(k) - 1, y - 1, 2.4, 2.4); }
+    ctx.fillStyle = cssVar("--muted"); ctx.fillText("k →", W - 34, H - 14);
+  }
+  let pending = false;
+  const req = () => { if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; draw(); }); } };
+  ns.addEventListener("input", req); ts.addEventListener("input", req);
+  window.addEventListener("resize", req); window.addEventListener("themechange", req);
+  window.addEventListener("load", draw);
+
+  // table of contents highlighting
+  const links = [...document.querySelectorAll(".toc a")];
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+  }), { rootMargin: "-20% 0px -70% 0px" });
+  links.forEach((a) => io.observe(document.querySelector(a.getAttribute("href"))));
+})();
+</script>
+</body>
+</html>

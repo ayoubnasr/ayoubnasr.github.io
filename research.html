@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research — Ayoub Nasr</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314151a'/><text x='16' y='21' font-family='monospace' font-size='13' fill='%23f4f2ec' text-anchor='middle'>∂u</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body data-section="research.html">
+<main id="main">
+
+  <header class="page-hero">
+    <div class="wrap">
+      <div class="eyebrow">Research · Scientific Machine Learning</div>
+      <h1>Neural networks for PDEs, from first principles</h1>
+      <p class="lede">A working notebook of my research. Each chapter builds a topic from its foundations through experiments to results, with interactive figures you can play with. Alongside it, I’m developing a framework for <em>designing</em> neural PDE solvers rather than tuning them by trial and error.</p>
+      <div class="meta-row">
+        <span>Advisors&nbsp; <b>Prof. Sophie Moufawad · Prof. Nabil Nassif</b></span>
+        <span>Focus&nbsp; <b>PINNs · neural operators · structure-aware design</b></span>
+      </div>
+    </div>
+  </header>
+
+  <section style="padding-top:0;border-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">Framework · in preparation</div>
+          <h2>Why did my neural solver fail?</h2>
+        </div>
+        <p>When a neural PDE solver gives a bad answer, the cause usually falls into one of three categories. Telling them apart is the first step to fixing them on purpose.</p>
+      </div>
+      <div class="framework reveal">
+        <div>
+          <span class="n">AXIS 01</span>
+          <h3>Representation</h3>
+          <p>Can the network express the solution at all? Shocks, boundary layers and multi-scale features can sit outside what an architecture represents easily. The PDE’s own structure (its spectrum, symmetries and boundary conditions) tells us what the network needs.</p>
+        </div>
+        <div>
+          <span class="n">AXIS 02</span>
+          <h3>Optimization</h3>
+          <p>The solution may be representable, but can training find it? Competing loss terms, stiff gradients and spectral bias can stall training long before capacity runs out.</p>
+        </div>
+        <div>
+          <span class="n">AXIS 03</span>
+          <h3>Solution selection</h3>
+          <p>Training converged, but to the right solution? Weak formulations and vanishing viscosity can admit several candidates. Only one of them is physically correct.</p>
+        </div>
+      </div>
+      <p class="muted reveal" style="margin-top:18px;font-size:15px">The full framework, with derivations and experiments for each axis, will be published here as it is written up.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><div class="eyebrow">Notebook</div><h2>Chapters</h2></div>
+        <p>Written to be read in order, but each one stands on its own.</p>
+      </div>
+      <div class="chapters reveal">
+        <a class="chapter" href="notes/burgers-shock.html">
+          <span class="num">CH. 01</span>
+          <div><h3>A shock in one dimension: meet the Burgers equation</h3><p>Characteristics, the Hopf–Cole transform and why a steep front is hard for a neural network. Includes an interactive exact solution and its Fourier spectrum.</p></div>
+          <span class="badge">Read →</span>
+        </a>
+        <div class="chapter planned">
+          <span class="num">CH. 02</span>
+          <div><h3>Physics-informed networks, one change at a time</h3><p>A controlled study of PINN design choices on Burgers: encodings, hard constraints and continuation in viscosity.</p></div>
+          <span class="badge cool">Writing</span>
+        </div>
+        <div class="chapter planned">
+          <span class="num">CH. 03</span>
+          <div><h3>From solvers to operators: DeepONet and FNO</h3><p>Learning the map from initial condition to solution, and what changes when the network learns a whole family of problems.</p></div>
+          <span class="badge cool">Planned</span>
+        </div>
+        <div class="chapter planned">
+          <span class="num">CH. 04</span>
+          <div><h3>A diagnostic framework for neural PDE solvers</h3><p>Representation, optimization and solution selection, brought together into one method for designing solvers.</p></div>
+          <span class="badge cool">Planned</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <aside class="reveal"><div class="eyebrow">Code</div><h2>Repositories</h2></aside>
+      <div class="grid g2">
+        <a class="card reveal" href="https://github.com/ayoubnasr/pinns-burgers-structure-study" target="_blank" rel="noopener"><span class="arrow">↗</span><div class="k">PyTorch</div><h4 style="margin-top:8px">pinns-burgers-structure-study</h4><p class="muted" style="font-size:14.5px;margin:0">Pre-registered structure study and controlled PINN ablations.</p></a>
+        <a class="card reveal" href="https://github.com/ayoubnasr/pde-vs-learned-denoising" target="_blank" rel="noopener"><span class="arrow">↗</span><div class="k">NumPy · PyTorch</div><h4 style="margin-top:8px">pde-vs-learned-denoising</h4><p class="muted" style="font-size:14.5px;margin:0">PDE, variational and learned denoisers on one benchmark.</p></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
