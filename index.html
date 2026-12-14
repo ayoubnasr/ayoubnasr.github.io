@@ -10,14 +10,14 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2304050a'/><circle cx='9' cy='9' r='4' fill='%235ef0ff'/><circle cx='23' cy='9' r='2' fill='%23242a3d'/><circle cx='9' cy='23' r='2' fill='%23242a3d'/><circle cx='23' cy='23' r='4' fill='%23a78bfa'/></svg>">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/site.js" defer></script>
-<script src="assets/atoms.js" defer></script>
+<script src="assets/grover.js" defer></script>
 </head>
 <body data-section="index.html">
 <main id="main">
 
   <section class="hero">
-    <canvas class="field" id="field" aria-label="Interactive neutral-atom tweezer array. Click an atom, then a neighbour, to apply a Rydberg-blockade gate."></canvas>
-    <div class="hud" id="hud"></div>
+    <canvas class="field" id="field" aria-label="Animation: a 4-qubit neutral-atom register running Grover's search algorithm, with a live chart of its 16 amplitudes."></canvas>
+    <div class="gcap" id="gcap" aria-live="polite"><div class="bar"><i></i></div><div class="k"></div><div class="t"></div></div>
     <div class="wrap">
       <div class="eyebrow">CSE · Applied Mathematics · Physics · AUB</div>
       <h1>Ayoub Nasr<span>Building learning methods that respect the <em>structure</em> of physics.</span></h1>
@@ -32,14 +32,14 @@
         <span>Class of 2028</span>
       </div>
     </div>
-    <div class="hero-ctrl"><button class="tool" id="reload">↻ reload array</button></div>
+    <div class="hero-ctrl"><button class="tool" id="gpause">❚❚ pause</button><button class="tool" id="grestart">↻ new search</button></div>
   </section>
 
   <section>
     <div class="wrap">
       <div class="callout cool reveal" style="max-width:760px;margin:0 0 64px">
-        <span class="k">About the figure above</span>
-        <p>It shows a simulated fluorescence image of a neutral-atom quantum processor. Optical tweezers load atoms at random (about half the sites fill), then moving tweezers rearrange them into a defect-free array and discard the spares. <b>Click an atom</b> to excite it to a Rydberg state, then <b>click a neighbour</b> within the blockade radius to entangle them with a CZ gate. Atoms farther apart don’t interact, which is exactly why scaling these machines is hard.</p>
+        <span class="k">About the animation above</span>
+        <p>A four-atom neutral-atom register runs <b>Grover’s search</b> to find one marked item among 16. Single-qubit gates are laser pulses. For multi-qubit gates, moving tweezers shuttle the atoms into a Rydberg entangling zone and fire a native CCCZ gate. The bar chart is an exact simulation of the register’s 16 amplitudes: watch the oracle flip the marked amplitude negative, then the diffusion step reflect everything about the mean until the marked state dominates. It’s a stylized picture of the zoned architectures behind my Final Year Project, not real hardware data.</p>
       </div>
       <div class="section-head reveal">
         <div><div class="eyebrow">Who I am · what I learned · where I’m heading</div><h2>In three lines</h2></div>
@@ -81,12 +81,5 @@
   </section>
 
 </main>
-<script>
-addEventListener("DOMContentLoaded", () => {
-  const hud = document.getElementById("hud");
-  const arr = AtomArray(document.getElementById("field"), { mode: "hero", hud: (h) => (hud.innerHTML = h) });
-  document.getElementById("reload").onclick = () => arr.reload();
-});
-</script>
 </body>
 </html>

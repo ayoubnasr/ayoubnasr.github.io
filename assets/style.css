@@ -217,7 +217,15 @@ blockquote, .pull {
 /* ---------- home hero ---------- */
 .hero { position: relative; padding: 0; border-top: 0; min-height: calc(100vh - 60px); display: flex; align-items: flex-end; overflow: hidden; }
 .hero canvas.field { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
-.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, #04050a 0%, #04050aee 22%, transparent 60%), linear-gradient(90deg, #04050acc 0%, transparent 50%); }
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #04050aee 0%, #04050a99 35%, transparent 52%); }
+@media (max-width: 900px) { .hero { display: block; min-height: 0; } .hero .wrap { padding-top: var(--gtop, 720px); } .hero::after { background: linear-gradient(0deg, #04050a 0%, #04050a 42%, transparent 56%); } }
+.gcap { position: absolute; z-index: 2; pointer-events: none; }
+.gcap .bar { height: 1px; background: var(--line-2); margin-bottom: 14px; }
+.gcap .bar i { display: block; height: 1px; width: 0; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+.gcap .k { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.gcap .t { font-size: 15px; line-height: 1.5; color: var(--ink); max-width: 56ch; min-height: 3em; }
+.gcap.in .k, .gcap.in .t { animation: capin .5s ease; }
+@keyframes capin { from { opacity: 0; transform: translateY(4px); } }
 .hero .wrap { position: relative; z-index: 1; width: 100%; padding-bottom: 72px; pointer-events: none; }
 .hero .wrap a, .hero .wrap button { pointer-events: auto; }
 .hero h1 { font-size: clamp(3.2rem, 9vw, 7.6rem); line-height: .92; letter-spacing: -0.05em; margin-bottom: 26px; }
@@ -228,8 +236,9 @@ blockquote, .pull {
 .hud { position: absolute; z-index: 2; right: 32px; top: 28px; font-family: var(--mono); font-size: 11px; color: var(--muted); text-align: right; line-height: 1.9; pointer-events: none; }
 .hud b { color: var(--accent); font-weight: 400; }
 .hud .v { color: var(--cool); }
-.hero-ctrl { position: absolute; z-index: 2; right: 32px; bottom: 72px; display: flex; gap: 8px; }
-@media (max-width: 760px) { .hud { display: none; } .hero-ctrl { position: static; margin-top: 18px; } }
+.hero-ctrl { position: absolute; z-index: 3; right: 48px; top: 40px; display: flex; gap: 8px; }
+@media (max-width: 900px) { .hero-ctrl { position: absolute; right: 20px; top: 14px; margin: 0; } }
+@media (max-width: 760px) { .hud { display: none; } }
 
 .tool { font-family: var(--mono); font-size: 11.5px; padding: 8px 12px; border: 1px solid var(--line-2); background: #04050acc; color: var(--ink-2); cursor: pointer; border-radius: 2px; letter-spacing: .03em; }
 .tool:hover, .tool.on { border-color: var(--accent); color: var(--accent); }
@@ -354,3 +363,10 @@ a.chapter:hover h3 { color: var(--accent); }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 16px; top: 12px; z-index: 200; background: var(--accent); color: var(--bg); padding: 8px 12px; }
 :focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+
+/* hero: keep text clear of the Grover panel on wide screens */
+@media (min-width: 901px) {
+  .hero .wrap { max-width: none; margin: 0; padding-left: max(32px, calc((100vw - 1180px) / 2 + 32px)); }
+  .hero .wrap > * { max-width: calc(100vw - min(620px, 44vw) - 150px - max(0px, (100vw - 1180px) / 2)); }
+  .hero h1 { font-size: clamp(3rem, 6.2vw, 5.8rem); }
+}
